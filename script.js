@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const themeToggle = document.getElementById('theme-toggle');
 	const languageToggle = document.getElementById('language-toggle');
 	const i18nElements = document.querySelectorAll('[data-i18n]');
+	const themeColor = document.querySelector('meta[name="theme-color"]');
 
 	// Текущий язык (по умолчанию русский)
 	let currentLanguage = 'ru';
@@ -66,10 +67,20 @@ document.addEventListener('DOMContentLoaded', () => {
 		translatePage();
 	});
 
+	const syncTheme = () => {
+		const isDark = document.body.classList.contains('dark-theme');
+		document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+		if (themeColor) {
+			themeColor.content = isDark ? '#121212' : '#fbfbfb';
+		}
+		themeToggle.setAttribute('aria-label', isDark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+	};
+
 	// Переключение темы
 	themeToggle.addEventListener('click', () => {
 		document.body.classList.toggle('dark-theme');
 		document.body.classList.toggle('light-theme');
+		syncTheme();
 		updateResult();
 	});
 
@@ -217,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 
 	// Инициализация
+	syncTheme();
 	loadSavedValues();
 	updateResult();
 	translatePage();

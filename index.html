@@ -1,18 +1,50 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Адаптивный размер шрифта</title>
+		<title>Fluid Font Calculator — адаптивный размер шрифта</title>
 		<!-- Fluid Font Size Calculator -->
 		<link rel="stylesheet" href="styles.css" />
-		<link rel="icon" href="image/favicon.ico" type="image/x-icon" />
-		<link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png" />
-		<link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png" />
-		<link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png" />
-		<link rel="manifest" href="image/site.webmanifest" />
-	</head>
-	<body class="light-theme">
+	  <meta name="description" content="Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://calculator.d9911.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fluid Font Calculator — адаптивный размер шрифта" />
+  <meta property="og:description" content="Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений." />
+  <meta property="og:url" content="https://calculator.d9911.org/" />
+  <meta property="og:image" content="https://calculator.d9911.org/image/android-chrome-512x512.png" />
+  <meta property="og:image:alt" content="Fluid Font Calculator logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Fluid Font Calculator — адаптивный размер шрифта" />
+  <meta name="twitter:description" content="Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений." />
+  <meta name="twitter:image" content="https://calculator.d9911.org/image/android-chrome-512x512.png" />
+  <link rel="icon" href="image/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png" />
+  <link rel="manifest" href="image/site.webmanifest" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Fluid Font Calculator",
+      "url": "https://calculator.d9911.org/",
+      "description": "Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "isAccessibleForFree": true
+    }
+  </script>
+</head>
+	<body class="dark-theme">
+		<a class="skip-link" href="#main-content">Перейти к калькулятору</a>
 		<div class="controls">
 			<!-- кнопка для переключения на другую формцлу размера а так-же а так-же меняем в формуле   font-size: -> width: -->
 			<button id="theme-toggle" class="icon-button" aria-label="Change the topic">
@@ -32,7 +64,7 @@
 				</svg>
 			</button>
 		</div>
-		<div class="container">
+		<main class="container" id="main-content" tabindex="-1">
 			<header class="header">
 				<h1 data-i18n="title">Адаптивный размер шрифта</h1>
 			</header>
@@ -64,10 +96,10 @@
 			</section>
 			<section class="result-section">
 				<h2 data-i18n="result">Результат:</h2>
-				<p id="formula" class="formula"></p>
-				<canvas id="graph" width="600" height="400"></canvas>
+				<p id="formula" class="formula" aria-live="polite"></p>
+				<canvas id="graph" width="600" height="400" role="img" aria-label="График изменения размера шрифта"></canvas>
 			</section>
-		</div>
+		</main>
 		<script src="script.js"></script>
 	</body>
 </html>
