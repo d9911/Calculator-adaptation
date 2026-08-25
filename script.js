@@ -7,12 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	const ctx = canvas.getContext('2d');
 	const resetButton = document.getElementById('reset');
 	const themeToggle = document.getElementById('theme-toggle');
-	const languageToggle = document.getElementById('language-toggle');
+	const languageToggle = document.getElementById('language-menu-button');
 	const i18nElements = document.querySelectorAll('[data-i18n]');
 	const themeColor = document.querySelector('meta[name="theme-color"]');
 
 	// Текущий язык (по умолчанию русский)
-	let currentLanguage = 'ru';
+	let currentLanguage = localStorage.getItem('calculatorLanguage') === 'en' ? 'en' : 'ru';
 
 	// Переводы
 	const translations = {
@@ -59,13 +59,39 @@ document.addEventListener('DOMContentLoaded', () => {
 			}
 		});
 		updateResult();
+		updateLanguageMenu();
 	};
 
-	// Переключение языка
-	languageToggle.addEventListener('click', () => {
-		currentLanguage = currentLanguage === 'ru' ? 'en' : 'ru';
-		translatePage();
-	});
+	const updateLanguageMenu = () => {
+		const selected = document.querySelector(`.language-menu__option[data-language="${currentLanguage}"]`);
+		if (!selected) return;
+		const name = selected.querySelector('span:nth-child(2)').textContent;
+		languageToggle.querySelector('.language-menu__flag').textContent = selected.dataset.flag;
+		languageToggle.querySelector('.language-menu__label').textContent = name;
+		languageToggle.setAttribute('aria-label', `${currentLanguage === 'ru' ? 'Язык' : 'Language'}: ${name}`);
+		document.querySelectorAll('.language-menu__option').forEach(option => option.setAttribute('aria-checked', String(option === selected)));
+	};
+
+	const setupLanguageMenu = () => {
+		const root = document.querySelector('.language-menu');
+		const panel = document.getElementById('language-menu-list');
+		const options = [...document.querySelectorAll('.language-menu__option')];
+		const close = focus => { languageToggle.setAttribute('aria-expanded', 'false'); panel.hidden = true; if (focus) languageToggle.focus(); };
+		const open = last => { languageToggle.setAttribute('aria-expanded', 'true'); panel.hidden = false; (last ? options.at(-1) : options.find(option => option.getAttribute('aria-checked') === 'true') || options[0]).focus(); };
+		languageToggle.addEventListener('click', () => languageToggle.getAttribute('aria-expanded') === 'true' ? close() : open());
+		languageToggle.addEventListener('keydown', event => { if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); open(event.key === 'ArrowUp'); } });
+		options.forEach(option => option.addEventListener('click', () => { currentLanguage = option.dataset.language; localStorage.setItem('calculatorLanguage', currentLanguage); document.documentElement.lang = currentLanguage; translatePage(); close(true); }));
+		panel.addEventListener('keydown', event => {
+			const index = options.indexOf(document.activeElement);
+			if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+				event.preventDefault();
+				const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : event.key === 'ArrowDown' ? (index + 1) % options.length : (index - 1 + options.length) % options.length;
+				options[next].focus();
+			}
+			if (event.key === 'Escape') { event.preventDefault(); close(true); }
+		});
+		document.addEventListener('pointerdown', event => { if (!root.contains(event.target)) close(); });
+	};
 
 	const syncTheme = () => {
 		const isDark = document.body.classList.contains('dark-theme');
@@ -229,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	// Инициализация
 	syncTheme();
+	setupLanguageMenu();
 	loadSavedValues();
 	updateResult();
 	translatePage();
