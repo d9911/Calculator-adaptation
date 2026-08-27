@@ -1,29 +1,53 @@
-# Fluid Font Calculator / Калькулятор адаптивного шрифта
+English | [Español](README.es.md) | [Русский](README.ru.md)
 
-[English](#english) | [Русский](#русский)
+# Fluid Font Calculator
 
----
+A browser calculator for generating a CSS `calc()` expression for fluid font sizes and visualising the relationship between screen width and font size.
 
-## English
+## Web address
 
-### Overview
+[calculator.d9911.org](https://calculator.d9911.org/)
 
-This project is a simple calculator that generates CSS `calc()` formulas for responsive font sizes. It also includes a graph to visually demonstrate how the font size changes based on screen width.
+## Features
 
-### Features
+- Creates a `font-size: calc(...)` expression from minimum and maximum viewport widths and font sizes.
+- Validates the entered ranges and draws the resulting line on a responsive canvas chart.
+- Saves the four input values in `localStorage`; **Reset** restores defaults and saves those default values.
+- Provides light and dark themes and a Russian/English interface.
 
-- **Dynamic Calculation**: Generates a `calc()` formula based on user input.
-- **Graph Visualization**: Displays a graph showing the relationship between screen width and font size.
-- **Persistent Values**: Saves input values in `localStorage` so they persist after page reloads.
-- **Reset Functionality**: Allows users to reset saved values.
+## Usage
 
-### How to Use
+1. Enter the minimum and maximum screen widths, then the minimum and maximum font sizes.
+2. Use the generated expression in your CSS.
+3. Adjust the values at any time or select **Reset** to restore the defaults.
 
-1. Enter the minimum and maximum screen widths (`Vmin`, `Vmax`).
-2. Enter the minimum and maximum font sizes (`Fmin`, `Fmax`).
-3. Click "Calculate" to generate the formula and view the graph.
-4. The input values are saved automatically, even after refreshing the page.
+## Run locally
 
-### Live Demo
+This is a static site. From the repository root, serve the files with any static HTTP server, for example:
 
-You can try the live demo [here](#) (insert your deployed URL if applicable).
+```bash
+python3 -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000).
+
+## Structure
+
+```text
+index.html       application markup
+styles.css       interface styles
+script.js        calculator, chart, theme, and language logic
+image/           icons and web app manifest
+```
+
+## Technologies
+
+HTML, CSS, JavaScript, Canvas API, and Web Storage API.
+
+## License
+
+Distribution terms are provided in [LICENSE](LICENSE).
+
+## Author
+
+Denis Gutsuliak ([d9911.org](https://d9911.org/)).
