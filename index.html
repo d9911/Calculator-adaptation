@@ -10,17 +10,17 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#121212" />
   <meta name="color-scheme" content="dark light" />
-  <link rel="canonical" href="https://calculator.d9911.org/" />
+  <link rel="canonical" href="https://calculator-adaptation.d9911.org/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fluid Font Calculator — адаптивный размер шрифта" />
   <meta property="og:description" content="Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений." />
-  <meta property="og:url" content="https://calculator.d9911.org/" />
-  <meta property="og:image" content="https://calculator.d9911.org/image/android-chrome-512x512.png" />
+  <meta property="og:url" content="https://calculator-adaptation.d9911.org/" />
+  <meta property="og:image" content="https://calculator-adaptation.d9911.org/image/android-chrome-512x512.png" />
   <meta property="og:image:alt" content="Fluid Font Calculator logo" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Fluid Font Calculator — адаптивный размер шрифта" />
   <meta name="twitter:description" content="Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений." />
-  <meta name="twitter:image" content="https://calculator.d9911.org/image/android-chrome-512x512.png" />
+  <meta name="twitter:image" content="https://calculator-adaptation.d9911.org/image/android-chrome-512x512.png" />
   <link rel="icon" href="image/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png" />
@@ -30,7 +30,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Fluid Font Calculator",
-      "url": "https://calculator.d9911.org/",
+      "url": "https://calculator-adaptation.d9911.org/",
       "description": "Калькулятор CSS calc() для адаптивного размера шрифта с графиком и сохранением значений.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
@@ -50,7 +50,7 @@
 				<img src="image/android-chrome-192x192.png" alt="" width="36" height="36" />
 				<span>Fluid Font</span>
 			</a>
-		<nav class="controls" aria-label="Interface settings">
+		<div class="controls" role="group" aria-label="Interface settings">
 			<!-- кнопка для переключения на другую формцлу размера а так-же а так-же меняем в формуле   font-size: -> width: -->
 			<button id="theme-toggle" class="icon-button" aria-label="Change the topic">
 				<svg viewBox="0 0 24 24" width="20" height="20">
@@ -67,13 +67,13 @@
 					<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="true" data-language="ru" data-flag="RU"><span class="language-menu__flag" aria-hidden="true">RU</span><span>Русский</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
 				</div>
 			</div>
-		</nav>
+		</div>
 		</header>
 		<main class="container" id="main-content" tabindex="-1">
 			<header class="header">
 				<h1 data-i18n="title">Адаптивный размер шрифта</h1>
 			</header>
-			<section class="calculator-section">
+			<div class="calculator-section">
 				<form id="calculator">
 					<div class="form-group">
 						<label for="vmin" data-i18n="vmin-label">Минимальная ширина экрана (Vmin):</label>
@@ -98,10 +98,10 @@
 						<button type="button" id="reset" class="secondary" data-i18n="reset">Сбросить</button>
 					</div>
 				</form>
-			</section>
+			</div>
 			<section class="result-section">
 				<h2 data-i18n="result">Результат:</h2>
-				<p id="formula" class="formula" aria-live="polite"></p>
+				<output id="formula" class="formula" form="calculator" aria-live="polite"></output>
 				<canvas id="graph" width="600" height="400" role="img" aria-label="График изменения размера шрифта"></canvas>
 			</section>
 		</main>
