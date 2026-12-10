@@ -1,12 +1,19 @@
-English | [Español](README.es.md) | [Русский](README.ru.md)
-
 # Fluid Font Calculator
+
+<img src="image/android-chrome-192x192.png" alt="Fluid Font Calculator icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+![Chart Canvas API](https://img.shields.io/badge/Chart-Canvas%20API-4472C4)
+[![Check](https://github.com/d9911/Calculator-adaptation/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/Calculator-adaptation/actions/workflows/check.yml)
 
 A browser calculator for generating a CSS `calc()` expression for fluid font sizes and visualising the relationship between screen width and font size.
 
-## Web address
+**Live:** [calculator-adaptation.d9911.org](https://calculator-adaptation.d9911.org/)
 
-[calculator.d9911.org](https://calculator.d9911.org/)
+![Fluid Font Calculator interface](docs/screenshot.png)
 
 ## Features
 
@@ -14,12 +21,6 @@ A browser calculator for generating a CSS `calc()` expression for fluid font siz
 - Validates the entered ranges and draws the resulting line on a responsive canvas chart.
 - Saves the four input values in `localStorage`; **Reset** restores defaults and saves those default values.
 - Provides light and dark themes and a Russian/English interface.
-
-## Usage
-
-1. Enter the minimum and maximum screen widths, then the minimum and maximum font sizes.
-2. Use the generated expression in your CSS.
-3. Adjust the values at any time or select **Reset** to restore the defaults.
 
 ## Run locally
 
@@ -44,10 +45,12 @@ image/           icons and web app manifest
 
 HTML, CSS, JavaScript, Canvas API, and Web Storage API.
 
-## License
-
-Distribution terms are provided in [LICENSE](LICENSE).
-
 ## Author
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

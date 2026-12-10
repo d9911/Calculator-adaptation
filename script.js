@@ -11,8 +11,20 @@ document.addEventListener('DOMContentLoaded', () => {
 	const i18nElements = document.querySelectorAll('[data-i18n]');
 	const themeColor = document.querySelector('meta[name="theme-color"]');
 
-	// Текущий язык (по умолчанию русский)
-	let currentLanguage = localStorage.getItem('calculatorLanguage') === 'en' ? 'en' : 'ru';
+	// Язык: ?lang= в ссылке, затем сохранённый выбор, затем язык браузера (русскоязычным — ru, остальным — en)
+	const pickLanguage = () => {
+		const supported = ['ru', 'en'];
+		const query = new URLSearchParams(window.location.search).get('lang');
+		if (supported.includes(query)) {
+			localStorage.setItem('calculatorLanguage', query);
+			return query;
+		}
+		const saved = localStorage.getItem('calculatorLanguage');
+		if (supported.includes(saved)) return saved;
+		const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+		return ['ru', 'uk', 'be', 'kk'].includes(browser) ? 'ru' : 'en';
+	};
+	let currentLanguage = pickLanguage();
 
 	// Переводы
 	const translations = {
@@ -68,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		const name = selected.querySelector('span:nth-child(2)').textContent;
 		languageToggle.querySelector('.language-menu__flag').textContent = selected.dataset.flag;
 		languageToggle.querySelector('.language-menu__label').textContent = name;
-		languageToggle.setAttribute('aria-label', `${currentLanguage === 'ru' ? 'Язык' : 'Language'}: ${name}`);
+		languageToggle.querySelector('.language-menu__sr')?.replaceChildren(`${currentLanguage === 'ru' ? 'Язык' : 'Language'}: `);
 		document.querySelectorAll('.language-menu__option').forEach(option => option.setAttribute('aria-checked', String(option === selected)));
 	};
 
@@ -258,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	setupLanguageMenu();
 	loadSavedValues();
 	updateResult();
+	document.documentElement.lang = currentLanguage;
 	translatePage();
 
 	// Адаптивность canvas
